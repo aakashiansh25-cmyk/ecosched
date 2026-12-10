@@ -1,0 +1,16 @@
+import { PageHeading, Panel, SectionHeading } from '../components/Shared';
+
+export default function AboutPage() {
+  return <div className="view about-view">
+    <PageHeading eyebrow="About the algorithm" title="A genetic search with two goals" description="EcoSched uses an NSGA-II-style multi-objective genetic algorithm. It keeps multiple useful answers instead of blending energy and time into one score." />
+    <div className="about-grid">
+      <Panel><SectionHeading title="How a schedule is encoded" subtitle="One gene per job stores its assigned machine index."/><div className="worked-chromosome"><span>Job A</span><b>Machine 1</b><span>Job B</span><b>Machine 2</b></div><p>For this example, Job A takes 2 time units at rate 3 on Machine 1; Job B takes 1 unit at rate 5 on Machine 2. The vector <code>[0, 1]</code> gives energy 11 units and makespan 2. Reversing the assignments gives energy 10 and makespan 4: less energy, longer completion. Machine indices start at zero in the code.</p></Panel>
+      <Panel><SectionHeading title="How objectives are calculated" subtitle="Both values are minimized independently."/><div className="formula-list"><p><b>Job energy</b><code>processing time × energy rate</code></p><p><b>Total energy</b><code>sum of every assigned job’s energy</code></p><p><b>Makespan</b><code>maximum total processing time of any machine</code></p></div><p className="quiet-note">Energy units are illustrative. Completion times use the time units shown in the job editor.</p></Panel>
+    </div>
+    <Panel className="pareto-explainer"><SectionHeading title="Why return several schedules?" subtitle="Pareto dominance preserves trade-offs."/><p>Schedule A dominates schedule B if A uses no more energy and takes no more time, and is strictly better in at least one objective. Schedules that do not dominate one another can all belong on the Pareto front.</p><div className="mini-pareto"><span><i className="energy-mark"/> Lower energy</span><div><b>Energy-best</b><span>May take longer</span></div><div><b>Time-best</b><span>May use more energy</span></div><span><i className="time-mark"/> Shorter completion</span></div></Panel>
+    <div className="about-grid">
+      <Panel><SectionHeading title="What the algorithm does"/><ol className="about-steps"><li>Initialize random valid assignment vectors.</li><li>Evaluate each vector’s total energy and makespan.</li><li>Sort candidates into Pareto fronts by dominance.</li><li>Use crowding distance in binary tournament selection.</li><li>Create offspring with one-point crossover and mutation.</li><li>Combine parents and offspring; elitist selection retains strong candidates.</li></ol></Panel>
+      <Panel><SectionHeading title="Model assumptions"/><ul className="assumption-list"><li>Jobs are independent, non-preemptive, and assigned to exactly one machine.</li><li>A machine runs its assigned jobs sequentially, in input order for display.</li><li>Machine completion time is the sum of processing times assigned to it.</li><li>There are no precedences, setup times, deadlines, failures, or idle energy.</li><li>The result is the best front found in the final population, not a proof of global optimality.</li><li>Three machines are fixed to keep the small editor easy to explain.</li></ul></Panel>
+    </div>
+  </div>;
+}
